@@ -1,0 +1,119 @@
+### ==================== Hmay API 测试文件 ====================
+### 通过 YARP 网关 (8000) 统一访问所有后端服务
+### 使用 VS Code REST Client 扩展或 JetBrains HTTP Client 运行
+
+### 变量定义
+@gateway = http://localhost:8000
+@auth = http://localhost:5001
+@order = http://localhost:5002
+@aichat = http://localhost:5003
+@token = {{login.response.body.data.token}}
+
+### ==================== 网关健康检查 ====================
+
+### 网关健康检查
+GET {{gateway}}/health
+
+### ==================== 认证服务（通过网关） ====================
+
+### 用户登录 (admin)
+# @name login
+POST {{gateway}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+### 获取当前用户信息
+GET {{gateway}}/api/auth/userinfo
+Authorization: Bearer {{token}}
+
+### 获取当前用户菜单
+GET {{gateway}}/api/auth/menus
+Authorization: Bearer {{token}}
+
+### ==================== 用户管理（通过网关） ====================
+
+### 用户分页查询
+GET {{gateway}}/api/users?pageIndex=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### 创建用户
+POST {{gateway}}/api/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "username": "newuser",
+  "password": "User@123",
+  "nickname": "新用户",
+  "departmentId": 3
+}
+
+### ==================== 订单服务（通过网关） ====================
+
+### 订单分页查询
+GET {{gateway}}/api/orders?pageIndex=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### 根据订单号查询
+GET {{gateway}}/api/orders/no/ORD202406010001
+Authorization: Bearer {{token}}
+
+### 创建订单
+POST {{gateway}}/api/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "receiverName": "李四",
+  "receiverPhone": "13900139000",
+  "receiverAddress": "上海市浦东新区张江高科技园区",
+  "paymentMethod": 1,
+  "items": [
+    { "productName": "智能音箱", "quantity": 1, "unitPrice": 299.00, "totalPrice": 299.00 }
+  ]
+}
+
+### 更新订单状态 (2=已发货)
+PUT {{gateway}}/api/orders/12345/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "status": 2 }
+
+### ==================== AI 聊天服务（通过网关） ====================
+
+### AI 客服对话 - 查询订单
+POST {{gateway}}/api/chat
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "message": "我的订单号是 ORD202406010001，现在是什么状态？",
+  "userId": "1"
+}
+
+### AI 健康检查
+GET {{gateway}}/api/chat/health
+
+### ==================== 直连服务测试（绕过网关，调试用） ====================
+
+### 直连 Auth 服务登录
+POST {{auth}}/api/auth/login
+Content-Type: application/json
+
+{ "username": "admin", "password": "admin123" }
+
+### 直连 Order 服务查询
+GET {{order}}/api/orders/12345
+Authorization: Bearer {{token}}
+
+### 直连 AIChat 服务对话
+POST {{aichat}}/api/chat
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "message": "你好", "userId": "1" }

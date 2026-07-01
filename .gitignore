@@ -1,0 +1,29 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.idea/
+
+# 日志
+logs/
+*.log
+
+# 数据库
+*.db
+*.db-shm
+*.db-wal
+
+# 运行时
+*.dll
+*.pdb
+
+# 环境
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+/hmay-ui/node_modules

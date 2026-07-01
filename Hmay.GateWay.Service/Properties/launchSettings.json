@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "Hmay.GateWay.Service": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:10375;http://localhost:10376"
+    }
+  }
+}

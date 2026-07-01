@@ -1,0 +1,53 @@
+# OpenTelemetry Collector 配置
+# 接收各服务的 OTLP 数据，转发到 SkyWalking OAP
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  batch:
+    timeout: 5s
+    send_batch_size: 1000
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 512
+    spike_limit_mib: 128
+  resource:
+    attributes:
+      - key: deployment.environment
+        value: development
+        action: upsert
+
+exporters:
+  # 转发到 SkyWalking OAP (通过 OTLP)
+  otlp/skywalking:
+    endpoint: skywalking-oap:4317
+    tls:
+      insecure: true
+  # 调试用 - 输出到日志
+  debug:
+    verbosity: basic
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, resource, batch]
+      exporters: [otlp/skywalking, debug]
+    metrics:
+      receivers: [otlp]
+      processors: [memory_limiter, resource, batch]
+      exporters: [otlp/skywalking]
+    logs:
+      receivers: [otlp]
+      processors: [memory_limiter, resource, batch]
+      exporters: [otlp/skywalking]
+
+  telemetry:
+    logs:
+      level: info

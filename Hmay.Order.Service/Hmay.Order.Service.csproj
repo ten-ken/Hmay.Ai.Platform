@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Hmay.Order.Service</RootNamespace>
+    <AssemblyName>Hmay.Order.Service</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- EF Core -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.8" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.8">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="8.0.2" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.8" />
+
+    <!-- JWT Auth -->
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.8" />
+
+    <!-- Nacos 服务注册与发现 -->
+    <PackageReference Include="nacos-sdk-csharp.AspNetCore" Version="1.3.8" />
+    <PackageReference Include="nacos-sdk-csharp.Extensions.Configuration" Version="1.3.8" />
+
+    <!-- OpenTelemetry 链路追踪 -->
+    <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.9.0" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.9.0" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.Http" Version="1.9.0" />
+    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.9.0" />
+
+    <!-- Polly 容错 -->
+    <PackageReference Include="Microsoft.Extensions.Http.Polly" Version="8.0.8" />
+    <PackageReference Include="Polly" Version="8.4.1" />
+
+    <!-- 限流 -->
+    <PackageReference Include="AspNetCoreRateLimit" Version="5.0.0" />
+
+    <!-- Swagger -->
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+
+    <!-- 日志 -->
+    <PackageReference Include="Serilog.AspNetCore" Version="8.0.2" />
+    <PackageReference Include="Serilog.Sinks.Console" Version="6.0.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Hmay.Common\Hmay.Common.Entity\Hmay.Common.Entity.csproj" />
+    <ProjectReference Include="..\Hmay.Common\Hmay.Common.Dto\Hmay.Common.Dto.csproj" />
+    <ProjectReference Include="..\Hmay.Common\Hmay.Common.Exception\Hmay.Common.Exception.csproj" />
+    <ProjectReference Include="..\Hmay.Common\Hmay.Common.Helper\Hmay.Common.Helper.csproj" />
+    <ProjectReference Include="..\Hmay.Common\Hmay.Common.Const\Hmay.Common.Const.csproj" />
+    <ProjectReference Include="..\Hmay.Common\Hmay.Common.Extension\Hmay.Common.Extension.csproj" />
+  </ItemGroup>
+
+</Project>
